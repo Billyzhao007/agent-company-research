@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-08-31T14:57:04.824866+00:00",
+  "mode": "mock",
+  "design": {
+    "modes": [
+      "autonomous",
+      "periodic",
+      "critical",
+      "ondemand",
+      "copilot"
+    ],
+    "tasks": [
+      "A1-online-bookstore-api",
+      "A2-realtime-chat-schema"
+    ],
+    "repeats": 1,
+    "sessions": 10
+  },
+  "full_scale_cost_estimate": {
+    "sessions": 150,
+    "estimated_api_calls": 4200,
+    "estimated_tokens": 10500000,
+    "estimated_cost_usd": 21.0,
+    "assumptions": {
+      "calls_per_session": 28,
+      "tokens_per_call": 2500,
+      "usd_per_1m_tokens": 2.0
+    }
+  },
+  "reduced_design_cost_estimate": {
+    "sessions": 60,
+    "estimated_api_calls": 1680,
+    "estimated_tokens": 4200000,
+    "estimated_cost_usd": 8.4,
+    "assumptions": {
+      "calls_per_session": 28,
+      "tokens_per_call": 2500,
+      "usd_per_1m_tokens": 2.0
+    }
+  },
+  "kruskal_wallis_blendedOverall": {
+    "H": 2.5091,
+    "df": 4,
+    "note": "p 值未算（样本量 mock）；真实验需 scipy.stats"
+  },
+  "mode_means_blendedOverall": {
+    "autonomous": 3.568,
+    "periodic": 3.186,
+    "critical": 3.204,
+    "ondemand": 3.326,
+    "copilot": 3.861
+  },
+  "sessions": [
+    {
+      "sessionId": "mock-A1-online-bookstore-api-autonomous-42",
+      "taskId": "A1-online-bookstore-api",
+      "interventionMode": "autonomous",
+      "autoMetrics": {
+        "totalRounds": 19,
+        "userInterventionCount": 0,
+        "completeness": 3.8,
+        "correctness": 3.83,
+        "coherence": 3.77,
+        "actionability": 3.85,
+        "creativity": 3.76,
+        "unifiedScore": {
+          "judgeMean": 3.797,
+          "rubricWeightedOverall": 3.85,
+          "blendedOverall": 3.823
+        }
+      }
+    },
+    {
+      "sessionId": "mock-A1-online-bookstore-api-periodic-43",
+      "taskId": "A1-online-bookstore-api",
+      "interventionMode": "periodic",
+      "autoMetrics": {
+        "totalRounds": 8,
+        "userInterventionCount": 3,
+        "completeness": 2.69,
+        "correctness": 2.56,
+        "coherence": 2.68,
+        "actionability": 2.74,
+        "creativity": 2.43,
+        "unifiedScore": {
+          "judgeMean": 2.691,
+          "rubricWeightedOverall": 2.742,
+          "blendedOverall": 2.716
+        }
+      }
+    },
+    {
+      "sessionId": "mock-A1-online-bookstore-api-critical-44",
+      "taskId": "A1-online-bookstore-api",
+      "interventionMode": "critical",
+      "autoMetrics": {
+        "totalRounds": 17,
+        "userInterventionCount": 1,
+        "completeness": 3.58,
+        "correctness": 3.64,
+        "coherence": 3.58,
+        "actionability": 3.68,
+        "creativity": 3.13,
+        "unifiedScore": {
+          "judgeMean": 3.579,
+          "rubricWeightedOverall": 3.683,
+          "blendedOverall": 3.631
+        }
+      }
+    },
+    {
+      "sessionId": "mock-A1-online-bookstore-api-ondemand-45",
+      "taskId": "A1-online-bookstore-api",
+      "interventionMode": "ondemand",
+      "autoMetrics": {
+        "totalRounds": 8,
+        "userInterventionCount": 0,
+        "completeness": 3.22,
+        "correctness": 3.36,
+        "coherence": 3.34,
+        "actionability": 3.27,
+        "creativity": 3.51,
+        "unifiedScore": {
+          "judgeMean": 3.221,
+          "rubricWeightedOverall": 3.271,
+          "blendedOverall": 3.246
+        }
+      }
+    },
+    {
+      "sessionId": "mock-A1-online-bookstore-api-copilot-46",
+      "taskId": "A1-online-bookstore-api",
+      "interventionMode": "copilot",
+      "autoMetrics": {
+        "totalRounds": 16,
+        "userInterventionCount": 2,
+        "completeness": 4.31,
+        "correctness": 4.34,
+        "coherence": 4.31,
+        "actionability": 4.25,
+        "creativity": 4.43,
+        "unifiedScore": {
+          "judgeMean": 4.314,
+          "rubricWeightedOverall": 4.249,
+          "blendedOverall": 4.282
+        }
+      }
+    },
+    {
+      "sessionId": "mock-A2-realtime-chat-schema-autonomous-47",
+      "taskId": "A2-realtime-chat-schema",
+      "interventionMode": "autonomous",
+      "autoMetrics": {
+        "totalRounds": 17,
+        "userInterventionCount": 0,
+        "completeness": 3.24,
+        "correctness": 3.34,
+        "coherence": 3.27,
+        "actionability": 3.39,
+        "creativity": 3.31,
+        "unifiedScore": {
+          "judgeMean": 3.239,
+          "rubricWeightedOverall": 3.387,
+          "blendedOverall": 3.313
+        }
+      }
+    },
+    {
+      "sessionId": "mock-A2-realtime-chat-schema-periodic-48",
+      "taskId": "A2-realtime-chat-schema",
+      "interventionMode": "periodic",
+      "autoMetrics": {
+        "totalRounds": 10,
+        "userInterventionCount": 3,
+        "completeness": 3.73,
+        "correctness": 3.93,
+        "coherence": 3.69,
+        "actionability": 3.58,
+        "creativity": 3.9,
+        "unifiedScore": {
+          "judgeMean": 3.734,
+          "rubricWeightedOverall": 3.577,
+          "blendedOverall": 3.656
+        }
+      }
+    },
+    {
+      "sessionId": "mock-A2-realtime-chat-schema-critical-49",
+      "taskId": "A2-realtime-chat-schema",
+      "interventionMode": "critical",
+      "autoMetrics": {
+        "totalRounds": 12,
+        "userInterventionCount": 0,
+        "completeness": 2.89,
+        "correctness": 2.98,
+        "coherence": 3.02,
+        "actionability": 2.66,
+        "creativity": 2.77,
+        "unifiedScore": {
+          "judgeMean": 2.89,
+          "rubricWeightedOverall": 2.661,
+          "blendedOverall": 2.776
+        }
+      }
+    },
+    {
+      "sessionId": "mock-A2-realtime-chat-schema-ondemand-50",
+      "taskId": "A2-realtime-chat-schema",
+      "interventionMode": "ondemand",
+      "autoMetrics": {
+        "totalRounds": 13,
+        "userInterventionCount": 2,
+        "completeness": 3.53,
+        "correctness": 3.6,
+        "coherence": 3.57,
+        "actionability": 3.29,
+        "creativity": 3.5,
+        "unifiedScore": {
+          "judgeMean": 3.525,
+          "rubricWeightedOverall": 3.286,
+          "blendedOverall": 3.406
+        }
+      }
+    },
+    {
+      "sessionId": "mock-A2-realtime-chat-schema-copilot-51",
+      "taskId": "A2-realtime-chat-schema",
+      "interventionMode": "copilot",
+      "autoMetrics": {
+        "totalRounds": 15,
+        "userInterventionCount": 3,
+        "completeness": 3.47,
+        "correctness": 3.46,
+        "coherence": 3.35,
+        "actionability": 3.41,
+        "creativity": 3.34,
+        "unifiedScore": {
+          "judgeMean": 3.474,
+          "rubricWeightedOverall": 3.407,
+          "blendedOverall": 3.44
+        }
+      }
+    }
+  ],
+  "not_executed": [
+    "全量 5×10×3=150 次真 API 完整会话（成本约 full_scale_cost_estimate）",
+    "INTERVENTION_EXP_LIVE=1 真 API 烟测需配置 AZURE_OPENAI_API_KEY 且未在本 harness 默认执行"
+  ]
+}

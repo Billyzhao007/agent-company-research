@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+.tone-label-pill {
+  min-width: 92px;
+  border-radius: 0.5rem;
+  background: rgb(243 244 246);
+  color: rgb(55 65 81);
+  padding: 0.25rem 0.5rem;
+  font-size: 11px;
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+.tone-slider-shell {
+  border-radius: 0.75rem;
+  border: 1px solid rgb(229 231 235);
+  background: rgb(249 250 251);
+  padding: 0.5rem;
+}
+
+.tone-slider-wrap {
+  position: relative;
+  height: 24px;
+  display: flex;
+  align-items: center;
+}
+
+.tone-slider-rail {
+  position: absolute;
+  inset-inline: 0;
+  height: 12px;
+  border-radius: 9999px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+.tone-slider-rail::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.45) 1.5px, transparent 1.8px);
+  background-size: 14px 14px;
+  background-repeat: repeat-x;
+  background-position: left center;
+}
+
+.tone-rail-red {
+  background: linear-gradient(90deg, #fee2e2, #ef4444);
+}
+
+.tone-rail-green {
+  background: linear-gradient(90deg, #dcfce7, #22c55e);
+}
+
+.tone-rail-blue {
+  background: linear-gradient(90deg, #dbeafe, #3b82f6);
+}
+
+.tone-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  background: transparent;
+  z-index: 1;
+}
+
+.tone-slider:focus {
+  outline: none;
+}
+
+.tone-slider::-webkit-slider-runnable-track {
+  height: 12px;
+  background: transparent;
+  border: 0;
+}
+
+.tone-slider::-moz-range-track {
+  height: 12px;
+  background: transparent;
+  border: 0;
+}
+
+.tone-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  margin-top: -5px;
+  background: #ffffff;
+  border: 4px solid var(--tone-thumb, #3b82f6);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.9);
+}
+
+.tone-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 4px solid var(--tone-thumb, #3b82f6);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.9);
+}
