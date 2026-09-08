@@ -1,0 +1,8 @@
+{
+  "claim_id": "smoke.template.ready",
+  "claim": "共享工程基线模板可本地执行 smoke 脚本并落盘结果。",
+  "command": "uv run python scripts/smoke_repro.py",
+  "result_path": "results/claims/smoke_template.json",
+  "ok": true,
+  "generated_at": "2026-08-31T14:59:09.919199+00:00"
+}
