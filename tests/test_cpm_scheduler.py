@@ -43,10 +43,7 @@ def reschedule_cpm(tasks: list[dict], anchor: datetime | None = None) -> dict:
     anchor = anchor or datetime.now()
     ids = [t["id"] for t in tasks]
     task_map = {t["id"]: dict(t) for t in tasks}
-    deps = {
-        tid: [d for d in task_map[tid].get("dependencies", []) if d in ids]
-        for tid in ids
-    }
+    deps = {tid: [d for d in task_map[tid].get("dependencies", []) if d in ids] for tid in ids}
     sorted_ids = topological_sort(ids, deps)
     es: dict[str, float] = {}
     ef: dict[str, float] = {}

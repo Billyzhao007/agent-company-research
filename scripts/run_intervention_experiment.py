@@ -92,18 +92,14 @@ def kruskal_wallis(groups: list[list[float]]) -> dict:
             rank_sum[gi] += avg_rank
         i = j + 1
     ns = [len(g) for g in groups]
-    h = (
-        12 / (n * (n + 1))
-        * sum(rs ** 2 / nj for rs, nj in zip(rank_sum, ns, strict=False) if nj > 0)
-        - 3 * (n + 1)
-    )
+    h = 12 / (n * (n + 1)) * sum(
+        rs**2 / nj for rs, nj in zip(rank_sum, ns, strict=False) if nj > 0
+    ) - 3 * (n + 1)
     df = sum(1 for nj in ns if nj > 0) - 1
     return {"H": round(h, 4), "df": df, "note": "p 值未算（样本量 mock）；真实验需 scipy.stats"}
 
 
-def estimate_full_experiment_cost(
-    modes: int = 5, tasks: int = 10, repeats: int = 3
-) -> dict:
+def estimate_full_experiment_cost(modes: int = 5, tasks: int = 10, repeats: int = 3) -> dict:
     sessions = modes * tasks * repeats
     calls = sessions * EST_CALLS_PER_SESSION
     tokens = calls * EST_TOKENS_PER_CALL
@@ -131,16 +127,12 @@ def run_mock_experiment() -> dict:
 
     by_mode: dict[str, list[float]] = {m: [] for m in MODES}
     for s in sessions:
-        by_mode[s["interventionMode"]].append(
-            s["autoMetrics"]["unifiedScore"]["blendedOverall"]
-        )
+        by_mode[s["interventionMode"]].append(s["autoMetrics"]["unifiedScore"]["blendedOverall"])
 
     groups = [by_mode[m] for m in MODES]
     kw = kruskal_wallis(groups)
 
-    mode_means = {
-        m: round(sum(v) / len(v), 3) if v else 0 for m, v in by_mode.items()
-    }
+    mode_means = {m: round(sum(v) / len(v), 3) if v else 0 for m, v in by_mode.items()}
 
     return {
         "schemaVersion": 1,

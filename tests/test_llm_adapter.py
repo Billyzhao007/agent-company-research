@@ -70,13 +70,15 @@ def test_parse_json_invalid() -> None:
 def test_chat_uses_mock_transport(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("LLM_PROVIDER", "openai_compat")
     monkeypatch.setenv("OPENAI_API_KEY", "k")
+    monkeypatch.delenv("OPENAI_MODEL", raising=False)
+    monkeypatch.delenv("LLM_MODEL", raising=False)
     cfg = LLMConfig()
 
     def handler(request: httpx.Request) -> httpx.Response:
         assert request.url.path.endswith("/chat/completions")
         body = json.loads(request.content.decode())
         assert body["temperature"] == 0.2
-        assert body["model"] == "gpt-4o-mini"
+        assert body["model"] == cfg.model
         return httpx.Response(
             200,
             json={"choices": [{"message": {"content": "hello"}}]},
