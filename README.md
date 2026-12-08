@@ -1,70 +1,71 @@
 # agent-company-research
 
-多代理协作 benchmark 研究仓库：真实 **CPM（关键路径法）** 任务调度、五种用户介入策略对照、LLM judge 五维与 rubric 四维融合评分。自旧目录 `LLM/AgentCompany` 迁出，旧目录只读不动。
+A benchmark harness for studying **how and when a human should step into a multi-agent LLM team**. Agents with company roles work together on a task. One of five intervention policies decides when the user is asked to step in, and each session is scored, logged and saved for comparison across task versions.
 
-## Claims
+## Provenance
 
-| Claim | 复现命令 | 结果文件 |
+The multi-agent collaboration app (role agents, chat, Gantt view, Express + Azure OpenAI server) comes from the **AgentCompany** prototype by [@ggfffffff](https://github.com/ggfffffff) ([ggfffffff/AgentCompany](https://github.com/ggfffffff/AgentCompany), initial commit `e697001`, March 2026). This repository started as a snapshot of that prototype together with my changes, so its first commit holds code from both of us. 13 of the prototype's original files are unchanged here, and 11 have been modified.
+
+My work, by origin:
+
+- **Benchmark research mode** ([`d2e5267`](https://github.com/ggfffffff/AgentCompany/commit/d2e5267) on the upstream branch `feature/user-intervention-research`, March 2026): versioned benchmark tasks, intervention modes, rubrics and process metrics, user ratings, frozen per-session experiment snapshots, a results dashboard with version-to-version deltas, and benchmark admin and setup screens.
+- **This repository** (August–September 2026): a critical-path (CPM) scheduler that replaced a mock "GNN" optimizer, a headless experiment loop, session persistence to disk, unified judge/rubric scoring, a mock factorial intervention experiment, Python twins of the scheduler tests, and CI.
+
+## What is in it
+
+| Component | Where | Notes |
 |---|---|---|
-| CPM 拓扑排序 + 关键路径重算 start/end（已删除 mock GNN） | `npm run test:cpm` | 终端 vitest 输出 |
-| CPM Python 单测与 TS 逻辑对齐 | `uv run pytest tests/test_cpm_scheduler.py` | pytest 输出 |
-| 介入策略 mock 对照实验（5 模式 × 2 任务 × 1 重复） | `uv run python scripts/run_intervention_experiment.py` | [`results/intervention_experiment/summary.json`](results/intervention_experiment/summary.json) |
-| 会话结果落盘 `data/sessions/*.json`（非 localStorage） | 运行 benchmark 结束评分后检查 | `data/sessions/<sessionId>.json` |
-| 介入置信度阈值可参数化 | `INTERVENTION_CONFIDENCE_THRESHOLD=0.6 node server.js` 后 `curl localhost:3001/api/health` | JSON 中 `interventionConfidenceThreshold` |
-| 评分映射文档 | 阅读 | [`docs/scoring-mapping.md`](docs/scoring-mapping.md) |
+| 10 benchmark tasks in 3 categories (4 software design, 3 creative planning, 3 problem solving), each with a `version` | `src/benchmark/tasks.ts` | All tasks are currently at version 1. |
+| 5 intervention policies: `autonomous`, `periodic`, `critical`, `ondemand`, `copilot` | `src/store.ts`, `src/experiment/InterventionEngine.ts` | The server-side LLM intervention gate accepts a "should intervene" verdict only at confidence ≥ `INTERVENTION_CONFIDENCE_THRESHOLD` (default 0.45). |
+| Frozen experiment snapshots | `experimentSnapshot` in `src/components/ChatPanel.tsx` | Each session stores the exact task definition it ran, so later edits to a task don't rewrite old results. |
+| LLM judge on 5 dimensions (1–5) | `POST /api/evaluate-session` in `server.js` | completeness, correctness, coherence, actionability, creativity |
+| Weighted rubric per category | `src/benchmark/rubrics.ts`, [`docs/scoring-mapping.md`](docs/scoring-mapping.md) | Rubric dimensions are currently **mapped from judge dimensions**, not scored separately. |
+| Process metrics | `src/benchmark/metrics.ts` | rounds, estimated tokens, time to completion, per-agent utilization, intervention count and rounds |
+| User ratings vs. automatic scores | `summarizeUserVsAuto` in `src/benchmark/unifiedScoring.ts` | |
+| Version-delta dashboard | `src/components/ResultsDashboard.tsx` | Change in mean correctness and actionability between task versions. |
+| CPM scheduler | `src/scheduling/cpmScheduler.ts` | Topological sort plus critical-path start/end times. |
 
-### 未执行（成本/环境）
+## Reproducible claims
 
-| 项目 | 原因 |
-|---|---|
-| 全量 **5 模式 × 10 任务 × 3 重复 = 150** 次真 API 完整会话 | 估算约 **$21**（见下方）；需用户确认 API 预算 |
-| 真 API 烟测 1–2 题 | 需配置 `AZURE_OPENAI_API_KEY` 并手动跑 benchmark UI |
+| Claim | Command | Result |
+|---|---|---|
+| The CPM scheduler orders tasks topologically and recomputes critical-path times. | `npm run test:cpm` | vitest output |
+| The Python CPM tests agree with the TypeScript logic. | `uv run pytest tests/test_cpm_scheduler.py` | pytest output |
+| A mock intervention experiment (5 policies × 2 tasks × 1 repeat) runs end to end and writes per-session scores. | `uv run python scripts/run_intervention_experiment.py` | [`results/intervention_experiment/summary.json`](results/intervention_experiment/summary.json) |
+| Sessions are saved to `data/sessions/*.json`. | finish a benchmark session in the UI | `data/sessions/<sessionId>.json` |
+| The intervention threshold is configurable. | `INTERVENTION_CONFIDENCE_THRESHOLD=0.6 node server.js`, then `curl localhost:3001/api/health` | `interventionConfidenceThreshold` in the JSON |
 
-全量成本估算（脚本内常量，非账单）：
+### Not run yet
+
+- **Full real-API experiment.** 5 policies × 10 tasks × 3 repeats = 150 sessions, estimated at about $21 (28 calls per session, 2,500 tokens per call, $2 per 1M tokens; the estimate is in `summary.json`).
+- **Real-API smoke run.** Needs `AZURE_OPENAI_API_KEY`.
+
+The scores in `summary.json` come from a mock judge, so they say nothing about which intervention policy works better.
+
+## Quick start
 
 ```bash
-uv run python scripts/run_intervention_experiment.py
-# 查看 summary.json → full_scale_cost_estimate
-```
-
-默认假设：每会话 ~28 次 API 调用、~2500 tokens/调用、$2/1M tokens → **150 会话 ≈ $21**。
-
-## 快速开始
-
-```bash
-cd LLM/agent-company-research
-cp .env.example .env   # 填写密钥，勿提交
+cp .env.example .env   # add your Azure OpenAI settings; never commit .env
 npm install
-npm run dev            # API :3001 + Vite :5173
+npm run dev            # API on :3001, Vite on :5173
 
-# Python 侧（实验脚本 / CI）
 uv sync --group dev
 uv run pytest tests/test_cpm_scheduler.py
 uv run python scripts/run_intervention_experiment.py
 ```
 
-## 架构变更摘要
-
-1. **调度**：`optimizeTasksWithGNN`（假）→ `rescheduleTasksWithCPM`（`src/scheduling/cpmScheduler.ts`）
-2. **实验 runner**：`src/experiment/runExperimentLoop.ts` 纯函数，可从 UI 或 headless 调用
-3. **持久化**：`src/experiment/sessionPersistence.ts` + `POST/GET /api/sessions`
-4. **评分融合**：`src/benchmark/unifiedScoring.ts`，`blendedOverall = 0.5×rubric + 0.5×judgeMean`
-5. **介入阈值**：`INTERVENTION_CONFIDENCE_THRESHOLD` 环境变量（默认 0.45）
-
-## 目录
+## Layout
 
 ```
-agent-company-research/
-├── src/scheduling/cpmScheduler.ts
-├── src/experiment/runExperimentLoop.ts
-├── src/experiment/sessionPersistence.ts
-├── src/benchmark/unifiedScoring.ts
-├── data/sessions/              # 会话 JSON
-├── docs/scoring-mapping.md
-├── scripts/run_intervention_experiment.py
-└── results/intervention_experiment/
+src/benchmark/      tasks, rubrics, judge API, metrics, unified scoring
+src/experiment/     intervention engine, experiment loop, session logging/persistence
+src/scheduling/     CPM scheduler
+src/components/     React UI (chat, Gantt, benchmark setup/admin, results dashboard)
+server.js           Express API server (Azure OpenAI)
+scripts/            mock intervention experiment, smoke test
+tests/              vitest + pytest
 ```
 
-## 许可
+## License
 
-研究/作品集用途；派生自 AgentCompany 原型。
+No license has been chosen. Parts of the code come from the upstream AgentCompany prototype, which has no license, so all rights stay with the respective authors.
